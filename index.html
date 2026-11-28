@@ -327,7 +327,9 @@ ringTiles.forEach(t=>{const el=document.createElement('button');el.type='button'
   wheel.appendChild(el);t.el=el;});
 let mode='flat',theta=0,vel=0,hover=null,dragged=false;
 const ggrid=document.getElementById('ggrid');
-ggrid.innerHTML=P.map((p,i)=>`<button type="button" data-id="${p.id}"><img src="${src(cover(p))}" alt="" loading="lazy"><em>${pad(i+1)}</em><span>${p.t}</span></button>`).join('');
+/* per-project framing of the Gallery thumbnails: YOU shows the whole wide cover on black, KMT 2021 keeps the head in frame */
+const GALLERY_FIT={you:'object-fit:contain;background:#000',kmt:'object-position:center 12%'};
+ggrid.innerHTML=P.map((p,i)=>`<button type="button" data-id="${p.id}"><img src="${src(cover(p))}" alt="" loading="lazy" style="${GALLERY_FIT[p.id]||''}"><em>${pad(i+1)}</em><span>${p.t}</span></button>`).join('');
 ggrid.querySelectorAll('button').forEach(b=>b.onclick=()=>openProject(b.dataset.id));
 function layoutRing(){
   const S=Math.min(stage.clientWidth-32,stage.clientHeight-170);
