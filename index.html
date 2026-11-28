@@ -47,13 +47,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav .mark{margin-right:auto;text-decoration:none;font:400 24px/1 var(--display);letter-spacing:0;text-transform:none;color:var(--ink)}
 /* links read as [ HOME ]; the current page turns into a filled pill with an arrow */
 .nav a:not(.mark){text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:999px;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
-.nav a:not(.mark)::before{content:"[ "}
-.nav a:not(.mark)::after{content:" ]"}
 .nav a:not(.mark):hover{border-color:rgba(14,116,144,.35)}
 .nav a[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.nav a[aria-current="page"]::after{content:" ↗ ]"}
 .nav a{white-space:nowrap}
-@media (max-width:480px){.nav{gap:2px;font-size:10px;letter-spacing:.06em}.nav .mark{font-size:19px}.nav a:not(.mark){padding:5px 8px}.nav a:not(.mark)::before,.nav a:not(.mark)::after{content:none}.nav a[aria-current="page"]::after{content:" ↗"}}
+@media (max-width:480px){.nav{gap:2px;font-size:10px;letter-spacing:.06em}.nav .mark{font-size:19px}.nav a:not(.mark){padding:5px 8px}}
 
 .view{display:none}
 .view.on{display:block}
@@ -126,6 +123,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .page{padding-block:clamp(40px,8vw,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,6vw,90px);max-width:1180px;margin-inline:auto}
 @media (max-width:760px){.page{grid-template-columns:1fr}}
 .page h1{margin:0;font:400 clamp(44px,8vw,104px)/.92 var(--display);text-wrap:balance}
+/* About title: two lines across the full width, the second line indented so it reads as one phrase */
+.about-title{grid-column:1/-1;font-size:clamp(46px,9.5vw,148px)!important;line-height:.88!important;letter-spacing:-.01em}
+.about-title span{display:block;white-space:nowrap}
+.about-title span+span{padding-left:clamp(40px,14vw,260px)}
+.about-title em{font-style:italic}
 .page .body{max-width:62ch;font-size:15px;line-height:1.6;display:grid;gap:16px;align-content:start}
 .page .body p{margin:0}
 .label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
@@ -229,8 +231,8 @@ textarea{min-height:110px;resize:vertical}
 
   <section id="about" class="view" aria-label="About">
     <div class="page gut">
+      <h1 class="about-title"><span>Just a</span> <span><em>vulnerable</em> man</span></h1>
       <div style="display:grid;gap:22px;align-content:start">
-        <h1>Just a vulnerable man</h1>
         <img class="side" src="img/about-2026.jpg" alt="David Afonso">
       </div>
       <div class="body">
