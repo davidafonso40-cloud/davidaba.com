@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"David Afonso","url":"https://www.davidaba.com/",
- "image":"https://www.davidaba.com/img/about-2026.jpg",
+ "image":"https://www.davidaba.com/img/about-2026-teal.jpg",
  "jobTitle":["Photographer","Filmmaker","Brand Designer"],
  "worksFor":{"@type":"Organization","name":"Mercedes-Benz.io"},
  "alumniOf":{"@type":"CollegeOrUniversity","name":"ESAD Caldas da Rainha"},
@@ -250,7 +250,7 @@ textarea{min-height:110px;resize:vertical}
 .ab-track span{font:400 22px/1 var(--display);white-space:nowrap}
 @keyframes abm{to{transform:translateX(-50%)}}
 .ab-cols{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;padding-bottom:clamp(40px,7vw,90px)}
-.ab-contact{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 80px;padding-bottom:40px}
+.ab-contact{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 80px;align-items:end;padding-bottom:clamp(48px,8vw,110px)}
 .ab-note{margin:0 0 14px;font-size:15px}
 @media (max-width:820px){
   .ab-head,.ab-band-in,.ab-contact{grid-template-columns:1fr}
@@ -300,7 +300,7 @@ textarea{min-height:110px;resize:vertical}
     <div class="ab-head gut">
       <h1 class="ab-title">About me</h1>
       <div class="ab-quote">
-        <img class="ab-thumb" src="img/about-2026.jpg" alt="">
+        <img class="ab-thumb" src="img/about-2026-teal.jpg" alt="">
         <span class="ab-q" aria-hidden="true">&ldquo;</span>
         <p>Just a vulnerable man who likes to look closely. Photographer and filmmaker in Lisbon, Brand Designer at Mercedes-Benz.io.</p>
       </div>
@@ -309,7 +309,7 @@ textarea{min-height:110px;resize:vertical}
       <div class="ab-band-in gut">
         <div class="ab-left">
           <div class="ab-kicker">Who I am</div>
-          <img class="ab-photo" src="img/about-2026.jpg" alt="David Afonso">
+          <img class="ab-photo" src="img/about-2026-teal.jpg" alt="David Afonso">
         </div>
         <div class="ab-right">
           <p>I'm David. I grew up in Olhão, near Faro, studied Sound &amp; Image at ESAD Caldas da Rainha and have been working with image since 2019.</p>
@@ -324,9 +324,9 @@ textarea{min-height:110px;resize:vertical}
       <div class="ab-sec"><span class="ab-line"></span><span class="ab-kicker">In numbers</span><p>Seven years of shoots, films and campaigns, from small editorials to company-wide work.</p></div>
       <div class="ab-grid">
         <div><b>2019</b><span>Working with image since</span></div>
-        <div><b>4</b><span>Years at Mercedes-Benz.io</span></div>
-        <div><b>15</b><span>Films in the YOU series</span></div>
-        <div><b>2</b><span>Solo exhibitions</span></div>
+        <div><b>1000+</b><span>Hours in the edit</span></div>
+        <div><b>∞</b><span>Times I said “one more take”</span></div>
+        <div><b>4</b><span>Exhibitions</span></div>
         <div><b>14</b><span>Projects on this site</span></div>
         <div><b>8</b><span>Clients &amp; collaborations</span></div>
       </div>
@@ -347,7 +347,7 @@ textarea{min-height:110px;resize:vertical}
           <div><span>Entre Carne e Pedra<small>Exhibition, Fértil</small></span><span>2025</span></div>
           <div><span>Spectra<small>IAMICONIQA No. 1</small></span><span>2025</span></div>
           <div><span>Phenomena<small>Exhibition</small></span><span>2023</span></div>
-          <div><span>Peter Pan<small>Slippage Magazine</small></span><span></span></div>
+          <div><span>Peter Pan<small>Slippage Magazine</small></span><span>2021</span></div>
         </div></div>
       <div><div class="ab-sec"><span class="ab-line"></span><span class="ab-kicker">Education</span></div>
         <div class="list cv-list">
@@ -359,24 +359,12 @@ textarea{min-height:110px;resize:vertical}
       <div>
         <h2 class="ab-title ab-title-s">Get in touch</h2>
         <p class="ab-note">For commissions, collaborations or the full CV, write to me.</p>
-        <div class="list">
-          <div><span>david_afonso_12@hotmail.com</span><button class="copy" id="copy" type="button">Copy</button></div>
-          <a href="https://www.linkedin.com/in/davidabaa/" target="_blank" rel="noopener"><span>LinkedIn</span><span>davidabaa ↗</span></a>
-          <a href="https://www.instagram.com/davidaba/" target="_blank" rel="noopener"><span>Instagram</span><span>@davidaba ↗</span></a>
-          <a href="https://vimeo.com/davidaba" target="_blank" rel="noopener"><span>Vimeo</span><span>davidaba ↗</span></a>
-        </div>
       </div>
-      <div>
-        <div class="ab-kicker" style="margin-bottom:6px">Send a message</div>
-        <form id="form" novalidate>
-          <p hidden><label>Leave this empty <input name="bot-field"></label></p>
-          <div class="frow"><label class="label" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-          <div class="frow"><label class="label" for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
-          <div class="frow"><label class="label" for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
-          <button class="send" type="submit">Send <span class="arr" aria-hidden="true">→</span></button>
-          <div class="formmsg" id="formmsg" role="status"></div>
-          <div class="proto" id="proto-note">Prototype: on the live site this form sends to your email.</div>
-        </form>
+      <div class="list">
+        <div><span>david_afonso_12@hotmail.com</span><button class="copy" id="copy" type="button">Copy</button></div>
+        <a href="https://www.linkedin.com/in/davidabaa/" target="_blank" rel="noopener"><span>LinkedIn</span><span>davidabaa ↗</span></a>
+        <a href="https://www.instagram.com/davidaba/" target="_blank" rel="noopener"><span>Instagram</span><span>@davidaba ↗</span></a>
+        <a href="https://vimeo.com/davidaba" target="_blank" rel="noopener"><span>Vimeo</span><span>davidaba ↗</span></a>
       </div>
     </div>
   </section>
@@ -605,19 +593,6 @@ addEventListener('keydown',e=>{if(!sheet.classList.contains('on'))return;
 document.getElementById('copy').onclick=async()=>{const b=document.getElementById('copy');
   try{await navigator.clipboard.writeText('david_afonso_12@hotmail.com');b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected'}
   setTimeout(()=>b.textContent='Copy',1800)};
-document.getElementById('proto-note').hidden=LIVE;
-document.getElementById('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=document.getElementById('formmsg'),b=f.querySelector('.send');
-  const ok=['f-name','f-mail','f-msg'].every(id=>document.getElementById(id).value.trim());
-  if(!ok){m.textContent='Fill in your name, email and message to send.';return}
-  if(!LIVE){m.textContent='Thanks. In the prototype nothing is sent; on the live site this reaches your inbox.';return}
-  b.disabled=true;m.textContent='Sending…';
-  /* messages go through Web3Forms, which emails them to David (the site is static on GitHub Pages) */
-  if(f.elements['bot-field'].value){m.textContent='';b.disabled=false;return}
-  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:W3F_KEY,subject:'New message from davidaba.com',from_name:'davidaba.com',name:f.elements.name.value,email:f.elements.email.value,message:f.elements.message.value})});
-    const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw 0;f.reset();m.textContent='Thank you. Your message was sent; I\'ll get back to you soon.'}
-  catch(err){m.textContent='The message could not be sent. Please try again, or email david_afonso_12@hotmail.com.'}
-  b.disabled=false});
 
 /* ---------- ROUTER ---------- */
 let current='home';
