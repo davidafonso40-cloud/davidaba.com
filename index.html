@@ -19,16 +19,16 @@
 <style>
 /* Layout: Home = rotating wheel of every project; Projects = loose map of covers and titles on the wall; each project opens as a sheet (title, all images, original text below) */
 :root{
-  /* palette: Butter (background), Blue (bands, glass), Chocopie (type) */
-  --paper:#feefb8;
-  --band:#c4dae8;
-  --ink:#432f2e;
-  --mute:#8a7262;
-  --rule:#e8d698;
-  --accent:#432f2e;
-  --blue:#c4dae8;
-  --blue-deep:#7fb2d4;
-  --placeholder:#f3e3a6;
+  /* palette: Cloud Pearl (background), Arctic Teal (type, bands, active glass) */
+  --paper:#f2f5f7;
+  --band:#0e7490;
+  --band-ink:#f2f5f7;
+  --band-mute:#a9d3df;
+  --ink:#0e7490;
+  --mute:#5b8b99;
+  --rule:#d3e1e7;
+  --accent:#0e7490;
+  --placeholder:#e2eaee;
   --display:"Instrument Serif", "Times New Roman", serif;
   --ui:"Inter Tight", "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
@@ -45,8 +45,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--band);height:26px;
   display:flex;align-items:center;gap:clamp(16px,6vw,110px);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .nav .mark{margin-right:auto;text-decoration:none}
-.nav a{text-decoration:none;color:var(--mute)}
-.nav .mark,.nav a[aria-current="page"],.nav a:hover{color:var(--ink)}
+.nav a{text-decoration:none;color:var(--band-mute)}
+.nav .mark,.nav a[aria-current="page"],.nav a:hover{color:var(--band-ink)}
 @media (max-width:480px){.nav{gap:16px;font-size:11px}}
 
 .view{display:none}
@@ -59,19 +59,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:560px){.bar h2{display:none}}
 .modes{display:flex;gap:8px;flex-wrap:wrap}
 .modes button{padding:8px 18px;font-size:13px}
-/* liquid-glass buttons: frosted body, bright rim, soft inner glow; the active one glows blue */
-.glass,.modes button,.strip-nav button,.send{position:relative;border-radius:999px;color:var(--ink);
-  background:radial-gradient(120% 140% at 50% 0%,rgba(255,255,255,.85),rgba(255,255,255,.35) 55%,rgba(196,218,232,.35));
-  border:1.5px solid rgba(255,255,255,.95);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -6px 14px rgba(127,178,212,.28),0 1px 0 rgba(67,47,46,.06),0 10px 22px -12px rgba(67,47,46,.45);
-  -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+/* glass pills (as in the Arctic Teal / Cloud Pearl reference): soft frosted pearl on light, translucent teal when active */
+.glass,.modes button,.strip-nav button,.send{position:relative;border-radius:999px;color:var(--ink);font-weight:400;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.6));
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(14,116,144,.06),0 0 0 1px rgba(14,116,144,.07),0 8px 20px -10px rgba(14,116,144,.35);
+  -webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);
   transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s}
-.modes button:hover,.strip-nav button:hover,.send:hover{transform:translateY(-1px);box-shadow:inset 0 1px 1px #fff,inset 0 -8px 16px rgba(127,178,212,.4),0 14px 26px -12px rgba(67,47,46,.5)}
+.modes button:hover,.strip-nav button:hover,.send:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(14,116,144,.08),0 0 0 1px rgba(14,116,144,.1),0 12px 24px -10px rgba(14,116,144,.42)}
 .modes button:active,.strip-nav button:active,.send:active{transform:scale(.97)}
-.modes button[aria-pressed="true"],.send{color:#fff;font-weight:500;text-shadow:0 1px 2px rgba(47,95,130,.35);
-  background:radial-gradient(70% 90% at 50% 50%,#5ec2f7 0%,#86cdf3 45%,rgba(196,218,232,.95) 100%);
-  border-color:rgba(255,255,255,.95);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 0 0 1px rgba(94,194,247,.45),inset 0 -8px 16px rgba(30,140,210,.25),0 10px 24px -10px rgba(40,140,210,.55)}
+.modes button[aria-pressed="true"],.send{color:var(--paper);
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04)),var(--ink);
+  border-color:rgba(255,255,255,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,40,52,.18),0 10px 22px -10px rgba(14,116,144,.6)}
+.send{display:inline-flex;align-items:center;gap:12px}
+.send .arr{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);color:var(--ink);font-size:14px;line-height:1}
 .stage{position:absolute;inset:0;perspective:1400px;touch-action:none}
 .wheel{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.6,0,.2,1)}
 .tile{position:absolute;left:0;top:0;transform-style:preserve-3d;cursor:pointer}
@@ -128,7 +130,7 @@ form{display:grid;gap:14px;margin-top:6px}
 .frow{display:grid;gap:4px}
 input,textarea,select{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 0;border-radius:0;width:100%}
 textarea{min-height:110px;resize:vertical}
-.send{justify-self:start;padding:11px 26px;font-size:13px}
+.send{justify-self:start;padding:8px 8px 8px 22px;font-size:14px}
 .send:disabled{opacity:.6}
 .formmsg{font-size:13px;color:var(--accent)}
 .proto{font-size:11px;color:var(--mute)}
@@ -147,11 +149,11 @@ textarea{min-height:110px;resize:vertical}
 .video .frame{position:relative;aspect-ratio:16/9;background:var(--ink) center/cover no-repeat;overflow:hidden}
 .video .frame img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .video .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.35));transition:opacity .25s}
-.video .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:clamp(48px,7vw,84px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.55);border:1.5px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 1px #fff,inset 0 -6px 14px rgba(127,178,212,.3),0 8px 20px -8px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+.video .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:clamp(48px,7vw,84px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.55);border:1.5px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 1px #fff,inset 0 -6px 14px rgba(14,116,144,.16),0 8px 20px -8px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   display:grid;place-items:center;transition:transform .25s}
 .video .play::before{content:"";margin-left:12%;border-style:solid;border-width:.6em 0 .6em 1em;border-color:transparent transparent transparent var(--ink);font-size:clamp(12px,1.6vw,20px)}
 .video:hover .play{transform:translate(-50%,-50%) scale(1.08)}
-.video .notitle{position:absolute;inset:auto 14px 12px;z-index:2;color:#feefb8;font:400 clamp(18px,2.4vw,28px)/1 var(--display)}
+.video .notitle{position:absolute;inset:auto 14px 12px;z-index:2;color:#f2f5f7;font:400 clamp(18px,2.4vw,28px)/1 var(--display)}
 .video .vt{display:flex;justify-content:space-between;gap:12px;font-size:13px}
 .video .vt span:last-child{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .video:first-child .vt{font-size:15px}
@@ -175,14 +177,14 @@ textarea{min-height:110px;resize:vertical}
 .next{margin-top:56px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--rule);padding-top:14px}
 .next button{font:400 clamp(26px,4vw,44px)/1 var(--display);text-align:right}
 
-.lb{position:fixed;inset:0;z-index:90;background:rgba(67,47,46,.95);display:none;align-items:center;justify-content:center;padding:calc(50px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(7,58,72,.96);display:none;align-items:center;justify-content:center;padding:calc(50px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
 .lb.on{display:flex}
 .lb figure{margin:0;display:grid;gap:10px;justify-items:center}
 .lb img{max-height:80vh;max-width:min(92vw,900px);width:auto;height:auto;display:block}
-.lb figcaption{display:flex;gap:18px;color:#feefb8;font-size:13px}
-.lb figcaption a{color:#feefb8}
-.lb figcaption span{color:#c4dae8}
-#lb-close{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));color:#feefb8;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lb figcaption{display:flex;gap:18px;color:#f2f5f7;font-size:13px}
+.lb figcaption a{color:#f2f5f7}
+.lb figcaption span{color:#a9d3df}
+#lb-close{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));color:#f2f5f7;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){.wheel,.morph .tile,.entry img{transition:none!important}}
 </style>
 </head>
@@ -240,7 +242,7 @@ textarea{min-height:110px;resize:vertical}
           <div class="frow"><label class="label" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="frow"><label class="label" for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
           <div class="frow"><label class="label" for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
-          <button class="send" type="submit">Send</button>
+          <button class="send" type="submit">Send <span class="arr" aria-hidden="true">→</span></button>
           <div class="formmsg" id="formmsg" role="status"></div>
           <div class="proto" id="proto-note">Prototype: on the live site this form sends to your email.</div>
         </form>
