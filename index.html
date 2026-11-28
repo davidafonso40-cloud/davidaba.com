@@ -25,7 +25,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Homemade+Apple&display=swap">
 <style>
 /* Layout: Home = rotating wheel of every project; Projects = loose map of covers and titles on the wall; each project opens as a sheet (title, all images, original text below) */
 :root{
@@ -41,6 +41,7 @@
   --placeholder:#e2eaee;
   --display:"Instrument Serif", "Times New Roman", serif;
   --ui:"Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --script:"Homemade Apple", "Snell Roundhand", cursive;
   color-scheme: light;
 }
 *{box-sizing:border-box}
@@ -54,13 +55,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--paper);height:60px;
   display:flex;align-items:center;gap:clamp(10px,3vw,40px);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.nav .mark{margin-right:auto;text-decoration:none;font:400 24px/1 var(--display);letter-spacing:0;text-transform:none;color:var(--ink)}
+.nav .mark{margin-right:auto;text-decoration:none;font:400 20px/1.6 var(--script);letter-spacing:0;text-transform:none;color:var(--ink);padding-top:4px}
 /* links read as [ HOME ]; the current page turns into a filled pill with an arrow */
 .nav a:not(.mark){text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:999px;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
 .nav a:not(.mark):hover{border-color:rgba(14,116,144,.35)}
 .nav a[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .nav a{white-space:nowrap}
-@media (max-width:480px){.nav{gap:2px;font-size:10px;letter-spacing:.06em}.nav .mark{font-size:19px}.nav a:not(.mark){padding:5px 8px}}
+@media (max-width:480px){.nav{gap:2px;font-size:10px;letter-spacing:.06em}.nav .mark{font-size:15px}.nav a:not(.mark){padding:5px 8px}}
 
 .view{display:none}
 .view.on{display:block}
@@ -96,6 +97,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .centre{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);text-align:center;z-index:4;pointer-events:none;width:min(46vw,380px)}
 #home.m-ring .centre{top:24%}
 .centre .t{font:400 clamp(26px,4vw,48px)/1 var(--display);text-wrap:balance}
+.centre.intro .t{font-size:clamp(20px,2.2vw,30px)}
+.centre.intro .c{font-size:10px}
 .centre .c{margin-top:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .foot{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;z-index:5;font-size:13px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;
   padding-block:22px calc(22px + env(safe-area-inset-bottom,0px))}
@@ -212,6 +215,53 @@ textarea{min-height:110px;resize:vertical}
 .lb figcaption a{color:#f2f5f7}
 .lb figcaption span{color:#a9d3df}
 #lb-close{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));color:#f2f5f7;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+/* ---------- ABOUT (moodboard-portfolio layout: handwritten title + quote, teal band, numbers, client strip) ---------- */
+#about{padding-bottom:40px}
+.ab-head{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 60px;align-items:start;padding-block:clamp(36px,7vw,90px) clamp(40px,7vw,90px)}
+.ab-title{margin:0;font:400 clamp(40px,6vw,76px)/1.25 var(--script);color:var(--ink);letter-spacing:0}
+.ab-title-s{font-size:clamp(30px,4vw,48px);margin-bottom:8px}
+.ab-quote{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:14px 16px;max-width:420px;justify-self:end}
+.ab-thumb{width:64px;height:64px;object-fit:cover;object-position:50% 25%;border-radius:8px;display:block}
+.ab-q{justify-self:end;align-self:end;font:400 72px/.6 var(--display);color:var(--ink)}
+.ab-quote p{grid-column:1/-1;margin:0;font-size:14px;line-height:1.7;color:var(--ink)}
+.ab-band{background:var(--ink);color:var(--paper)}
+.ab-band-in{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,90px);padding-block:clamp(48px,8vw,100px)}
+.ab-kicker{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.ab-left{display:grid;gap:18px;align-content:start}
+.ab-photo{width:100%;max-width:340px;border-radius:10px;display:block}
+.ab-right{display:grid;gap:16px;align-content:start;max-width:62ch;font-size:15px;line-height:1.7}
+.ab-right p{margin:0}
+.ab-rule{border:0;height:10px;margin:6px 0;background:repeating-linear-gradient(135deg,rgba(242,245,247,.55) 0 1px,transparent 1px 5px)}
+.ab-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:6px}
+.ab-btn{display:inline-block;padding:10px 20px;border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:13px;font-weight:500}
+.ab-mail{color:var(--paper);font-size:14px}
+.ab-stats{max-width:1180px;margin-inline:auto;padding-block:clamp(48px,8vw,100px) clamp(36px,6vw,70px)}
+.ab-sec{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.ab-sec p{margin:0;flex:1 1 280px;font-size:14px;line-height:1.6;max-width:46ch;margin-left:auto}
+.ab-line{width:56px;height:2px;background:var(--ink);opacity:.5}
+.ab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;max-width:760px;margin-inline:auto}
+.ab-grid > div{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:150px;padding:18px 20px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.ab-grid > div:nth-child(3n){border-right:0}
+.ab-grid > div:nth-last-child(-n+3){border-bottom:0}
+.ab-grid b{font:400 clamp(30px,3.6vw,44px)/1 var(--display);font-variant-numeric:tabular-nums}
+.ab-grid span{font-size:12px;color:var(--mute)}
+.ab-marquee{overflow:hidden;background:#e4edf1;padding-block:18px;margin-bottom:clamp(40px,7vw,80px)}
+.ab-track{display:flex;gap:48px;width:max-content;animation:abm 40s linear infinite}
+.ab-track span{font:400 22px/1 var(--display);white-space:nowrap}
+@keyframes abm{to{transform:translateX(-50%)}}
+.ab-cols{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;padding-bottom:clamp(40px,7vw,90px)}
+.ab-contact{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 80px;padding-bottom:40px}
+.ab-note{margin:0 0 14px;font-size:15px}
+@media (max-width:820px){
+  .ab-head,.ab-band-in,.ab-contact{grid-template-columns:1fr}
+  .ab-quote{justify-self:start}
+  .ab-cols{grid-template-columns:1fr}
+  .ab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-grid > div{border-right:1px solid var(--rule)!important;border-bottom:1px solid var(--rule)!important;gap:28px;min-height:120px}
+  .ab-grid > div:nth-child(2n){border-right:0!important}
+  .ab-grid > div:nth-last-child(-n+2){border-bottom:0!important}
+}
+@media (prefers-reduced-motion:reduce){.ab-track{animation:none}}
 @media (prefers-reduced-motion:reduce){.wheel,.morph .tile,.entry img{transition:none!important}}
 </style>
 </head>
@@ -247,46 +297,77 @@ textarea{min-height:110px;resize:vertical}
   </section>
 
   <section id="about" class="view" aria-label="About">
-    <div class="page gut">
-      <h1 class="about-title"><span>Just a</span> <span><em>vulnerable</em> man</span></h1>
-      <div style="display:grid;gap:22px;align-content:start">
-        <img class="side" src="img/about-2026.jpg" alt="David Afonso">
+    <div class="ab-head gut">
+      <h1 class="ab-title">About me</h1>
+      <div class="ab-quote">
+        <img class="ab-thumb" src="img/about-2026.jpg" alt="">
+        <span class="ab-q" aria-hidden="true">&ldquo;</span>
+        <p>Just a vulnerable man who likes to look closely. Photographer and filmmaker in Lisbon, Brand Designer at Mercedes-Benz.io.</p>
       </div>
-      <div class="body">
-        <p class="lead">Photographer and filmmaker based in Lisbon. Brand Designer at Mercedes-Benz.io.</p>
-        <div class="contact-top"><a href="mailto:david_afonso_12@hotmail.com">david_afonso_12@hotmail.com</a><a class="cv" href="David-Afonso-CV.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a></div>
-        <p>I'm David. I grew up in Olhão, near Faro, studied Sound &amp; Image at ESAD Caldas da Rainha and have been working with image since 2019.</p>
-        <p>At Karacter Agency I shot fashion films, editorials and campaigns with models and actors, for brands like Zara, Levi's and Traces of Me. From 2018 to 2022 I also made the photos and videos for Impulso Festival, a music festival that was just starting out. In 2022 I joined Mercedes-Benz.io to produce photo, video and motion for the communications team. Today I'm their Brand Designer and look after the company's visual identity.</p>
-        <p>My own work comes from fashion, conceptual image and cinema. It's where I test ideas, in exhibitions like Phenomena and Entre Carne e Pedra and in editorials for ICONIQA and Slippage Magazine.</p>
-        <div class="label" style="margin-top:18px">Experience</div>
+    </div>
+    <div class="ab-band">
+      <div class="ab-band-in gut">
+        <div class="ab-left">
+          <div class="ab-kicker">Who I am</div>
+          <img class="ab-photo" src="img/about-2026.jpg" alt="David Afonso">
+        </div>
+        <div class="ab-right">
+          <p>I'm David. I grew up in Olhão, near Faro, studied Sound &amp; Image at ESAD Caldas da Rainha and have been working with image since 2019.</p>
+          <p>At Karacter Agency I shot fashion films, editorials and campaigns with models and actors, for brands like Zara, Levi's and Traces of Me. From 2018 to 2022 I also made the photos and videos for Impulso Festival, a music festival that was just starting out. In 2022 I joined Mercedes-Benz.io to produce photo, video and motion for the communications team. Today I'm their Brand Designer and look after the company's visual identity.</p>
+          <hr class="ab-rule">
+          <p>My own work comes from fashion, conceptual image and cinema. It's where I test ideas, in exhibitions like Phenomena and Entre Carne e Pedra and in editorials for ICONIQA and Slippage Magazine.</p>
+          <div class="ab-actions"><a class="ab-btn" href="David-Afonso-CV.pdf" target="_blank" rel="noopener">Download CV ↗</a><a class="ab-mail" href="mailto:david_afonso_12@hotmail.com">david_afonso_12@hotmail.com</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="ab-stats gut">
+      <div class="ab-sec"><span class="ab-line"></span><span class="ab-kicker">In numbers</span><p>Seven years of shoots, films and campaigns, from small editorials to company-wide work.</p></div>
+      <div class="ab-grid">
+        <div><b>2019</b><span>Working with image since</span></div>
+        <div><b>4</b><span>Years at Mercedes-Benz.io</span></div>
+        <div><b>15</b><span>Films in the YOU series</span></div>
+        <div><b>2</b><span>Solo exhibitions</span></div>
+        <div><b>14</b><span>Projects on this site</span></div>
+        <div><b>8</b><span>Clients &amp; collaborations</span></div>
+      </div>
+    </div>
+    <div class="ab-marquee" aria-label="Clients and collaborations"><div class="ab-track">
+      <span>Mercedes-Benz.io</span><span>Zara</span><span>Levi's</span><span>Traces of Me</span><span>Karacter Agency</span><span>ICONIQA</span><span>Slippage Magazine</span><span>Impulso Festival</span>
+      <span aria-hidden="true">Mercedes-Benz.io</span><span aria-hidden="true">Zara</span><span aria-hidden="true">Levi's</span><span aria-hidden="true">Traces of Me</span><span aria-hidden="true">Karacter Agency</span><span aria-hidden="true">ICONIQA</span><span aria-hidden="true">Slippage Magazine</span><span aria-hidden="true">Impulso Festival</span>
+    </div></div>
+    <div class="ab-cols gut">
+      <div><div class="ab-sec"><span class="ab-line"></span><span class="ab-kicker">Experience</span></div>
         <div class="list cv-list">
           <div><span>Mercedes-Benz.io<small>Brand Designer &amp; Media Producer</small></span><span>2022 – now</span></div>
           <div><span>Karacter Agency<small>Photographer &amp; Videographer</small></span><span>2019 – 2022</span></div>
           <div><span>Impulso Festival<small>Photo &amp; Video</small></span><span>2018 – 2022</span></div>
-        </div>
-        <div class="label" style="margin-top:18px">Clients &amp; collaborations</div>
-        <p class="clients">Mercedes-Benz.io, Zara, Levi's, Traces of Me, Karacter Agency, ICONIQA, Slippage Magazine, Impulso Festival</p>
-        <div class="label" style="margin-top:18px">Exhibitions &amp; publications</div>
+        </div></div>
+      <div><div class="ab-sec"><span class="ab-line"></span><span class="ab-kicker">Exhibitions &amp; publications</span></div>
         <div class="list cv-list">
           <div><span>Entre Carne e Pedra<small>Exhibition, Fértil</small></span><span>2025</span></div>
           <div><span>Spectra<small>IAMICONIQA No. 1</small></span><span>2025</span></div>
           <div><span>Phenomena<small>Exhibition</small></span><span>2023</span></div>
           <div><span>Peter Pan<small>Slippage Magazine</small></span><span></span></div>
-        </div>
-        <div class="label" style="margin-top:18px">Education</div>
+        </div></div>
+      <div><div class="ab-sec"><span class="ab-line"></span><span class="ab-kicker">Education</span></div>
         <div class="list cv-list">
           <div><span>Sound &amp; Image, BA<small>ESAD Caldas da Rainha</small></span><span>2015 – 2018</span></div>
           <div><span>AI for Design and Creativity<small>LSD Lisbon School of Design</small></span><span>2026 – 2027</span></div>
-        </div>
-        <div class="label" style="margin-top:18px">Contact</div>
-        <p>For commissions, collaborations or the full CV, write to me.</p>
+        </div></div>
+    </div>
+    <div class="ab-contact gut">
+      <div>
+        <h2 class="ab-title ab-title-s">Get in touch</h2>
+        <p class="ab-note">For commissions, collaborations or the full CV, write to me.</p>
         <div class="list">
           <div><span>david_afonso_12@hotmail.com</span><button class="copy" id="copy" type="button">Copy</button></div>
           <a href="https://www.linkedin.com/in/davidabaa/" target="_blank" rel="noopener"><span>LinkedIn</span><span>davidabaa ↗</span></a>
           <a href="https://www.instagram.com/davidaba/" target="_blank" rel="noopener"><span>Instagram</span><span>@davidaba ↗</span></a>
           <a href="https://vimeo.com/davidaba" target="_blank" rel="noopener"><span>Vimeo</span><span>davidaba ↗</span></a>
         </div>
-        <div class="label" style="margin-top:18px">Send a message</div>
+      </div>
+      <div>
+        <div class="ab-kicker" style="margin-bottom:6px">Send a message</div>
         <form id="form" novalidate>
           <p hidden><label>Leave this empty <input name="bot-field"></label></p>
           <div class="frow"><label class="label" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
@@ -416,10 +497,10 @@ function layoutRing(){
   if(!top.ig)document.getElementById('count').textContent=pad(top.pi+1)+' — '+pad(P.length);
   if(intro)setCentre(INTRO);else if(!hover)setCentre(top.ig?{t:igTag.t,cat:'Instagram'+(top.d?' · '+top.d:'')}:top.p);
 }
-function setCentre(p){const c=document.getElementById('centre');c.querySelector('.t').textContent=p.t;c.querySelector('.c').textContent=p.cat;}
+function setCentre(p){const c=document.getElementById('centre');c.classList.toggle('intro',p===INTRO);c.querySelector('.t').textContent=p.t;c.querySelector('.c').textContent=p.cat;}
 function showCentre(p){intro=false;hover=p;setCentre(p)}
 /* first thing a visitor reads: who this is and what he does; it gives way to project titles on the first scroll, drag or hover */
-const INTRO={t:'David Afonso',cat:'Photography & film · Brand design at Mercedes-Benz.io'};let intro=true;
+const INTRO={t:'Photography & film',cat:'Brand designer at Mercedes-Benz.io · Lisbon'};let intro=true;
 function setMode(m){
   mode=m;document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
   document.getElementById('home').classList.toggle('m-ring',m==='ring');
@@ -550,8 +631,10 @@ function route(){
   document.querySelectorAll('.nav a:not(.mark)').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='home')setMode(mode);
   if(v==='projects')layoutMap();
-  scrollTo(0,0);
+  scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));
 }
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('load',()=>{if(!location.hash.startsWith('#p-'))scrollTo(0,0)});
 addEventListener('hashchange',route);
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(current==='home')layoutRing();if(current==='projects')layoutMap();updCount()},150)});
 document.fonts&&document.fonts.ready.then(()=>{if(current==='projects')layoutMap()});
